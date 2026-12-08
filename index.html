@@ -44,6 +44,16 @@
     .intro { max-width: 720px; margin: auto; text-align: center; color: var(--muted); line-height: 1.9; font-size: 14px; }
     .divider { width: 75px; height: 1px; background: var(--gold); margin: 25px auto; }
     .note { margin: 55px auto 0; max-width: 720px; padding: 25px; border: 1px solid #dfcfb7; text-align: center; color: var(--muted); font: italic 20px "Cormorant Garamond", serif; }
+
+    .recipe-card { margin: 34px auto 0; max-width: 850px; background: #fffaf2; border: 1px solid #dfcfb7; padding: 30px; box-shadow: 0 12px 30px rgba(53,21,28,.07); }
+    .recipe-card h3 { color: var(--wine); font: 600 32px "Cormorant Garamond", serif; margin: 0 0 8px; }
+    .recipe-card .recipe-intro { color: var(--muted); font-size: 13px; line-height: 1.8; margin: 0 0 22px; }
+    .recipe-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .recipe-card h4 { color: #8a6336; font: 600 21px "Cormorant Garamond", serif; margin: 12px 0 8px; }
+    .recipe-card ul, .recipe-card ol { padding-left: 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .recipe-card li { padding-left: 3px; }
+    @media (max-width: 650px) { .recipe-columns { grid-template-columns: 1fr; gap: 8px; } .recipe-card { padding: 22px; } }
+
     footer { text-align: center; background: var(--wine-dark); color: #e8d8c3; padding: 26px 15px; font-size: 11px; letter-spacing: 1px; }
     footer span { color: var(--gold); }
     @media (max-width: 600px) { nav { gap: 16px; } .hero-inner { padding: 32px 20px; } .hero { min-height: 410px; } }
@@ -86,6 +96,43 @@
         <div class="divider"></div>
       </div>
       <p class="intro">Yöresel yemeklerimizin tarifleri, hikâyeleri ve hazırlanışları bu bölümde buluşacak. Her tarif, ait olduğu bölgenin mutfak kültürünü ve geleneklerini yansıtacak.</p>
+
+      <article class="recipe-card">
+        <h3>Geleneksel İçli Köfte</h3>
+        <p class="recipe-intro">Dışı ince bulgurla hazırlanan, içi cevizli ve kıymalı harçla doldurulan bu sevilen lezzet, özellikle Güneydoğu Anadolu mutfağında önemli bir yere sahiptir.</p>
+        <div class="recipe-columns">
+          <div>
+            <h4>Dış Hamuru İçin</h4>
+            <ul>
+              <li>2 su bardağı ince köftelik bulgur</li>
+              <li>1 su bardağı irmik</li>
+              <li>1 yumurta</li>
+              <li>2 yemek kaşığı un</li>
+              <li>1 yemek kaşığı biber salçası</li>
+              <li>Tuz, kimyon ve ılık su</li>
+            </ul>
+            <h4>İç Harcı İçin</h4>
+            <ul>
+              <li>250 g kıyma</li>
+              <li>2 adet kuru soğan</li>
+              <li>Yarım su bardağı iri çekilmiş ceviz</li>
+              <li>2 yemek kaşığı sıvı yağ</li>
+              <li>Tuz, karabiber ve pul biber</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Hazırlanışı</h4>
+            <ol>
+              <li>İnce bulgur ve irmiği geniş bir kaba alıp ılık suyla ıslatın. Üzerini kapatıp yumuşaması için bekletin.</li>
+              <li>İç harcı için soğanları doğrayıp yağda kavurun. Kıymayı ekleyip suyunu çekene kadar pişirin.</li>
+              <li>Ceviz ve baharatları ekleyin. Harcı soğumaya bırakın.</li>
+              <li>Yumuşayan bulgura yumurta, un, salça ve baharatları ekleyip yoğurun.</li>
+              <li>Hamurdan parçalar alıp baş parmağınızla içini açın. İç harçtan koyup uçlarını kapatarak şekil verin.</li>
+              <li>Köfteleri kızgın yağda altın rengi olana kadar kızartın. Dilerseniz kaynar suda haşlayarak da servis edebilirsiniz.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
       <div class="note">“Birlikte kurulan sofraların tadı, paylaşıldıkça çoğalır.”</div>
     </section>
   </main>
