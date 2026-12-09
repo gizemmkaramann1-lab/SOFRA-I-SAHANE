@@ -68,6 +68,31 @@ body:has(.recipe:target) .recipe:target .recipe-head{padding-top:8px}
 
 footer{text-align:center;background:var(--navy2);color:#e7edf5;padding:25px 15px;font-size:11px;letter-spacing:1px}footer span{color:#b8c9df}
 @media(max-width:650px){main{padding-top:48px}.recipe-columns{grid-template-columns:1fr;gap:8px}.book-cover{height:270px}}
+
+/* Tarif defterlerinin ikinci sayfasi: tiklanabilir malzeme listesi */
+.recipe-page-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:18px auto 28px}
+.recipe-page-nav a,.checklist-back{display:inline-block;padding:10px 17px;border:1px solid #9aacc4;color:var(--navy);text-decoration:none;font-size:12px;background:#fff}
+.recipe-page-nav a:hover,.checklist-back:hover{background:var(--navy);color:#fff}
+.recipe-checklist-page{max-width:900px;margin:38px auto 28px;padding:clamp(24px,4vw,42px);background:#fff;border:1px solid #d9d4ca;box-shadow:0 12px 30px #172b4d0c;min-height:70vh}
+.recipe-checklist-page .kicker{color:#627b9e;text-align:center}
+.recipe-checklist-page h3{text-align:center;font:600 36px "Cormorant Garamond",serif;color:var(--navy);margin:8px 0}
+.checklist-intro{text-align:center;color:var(--muted);font-size:13px;line-height:1.8;margin:0 auto 18px}
+.checklist-progress{height:7px;max-width:520px;margin:0 auto 24px;background:#e8edf3;border-radius:99px;overflow:hidden}
+.checklist-progress span{display:block;height:100%;width:0;background:#7188a8;transition:width .2s}
+.checklist-groups{max-width:650px;margin:0 auto}
+.checklist-group{margin:20px 0}
+.checklist-group h4{font:600 23px "Cormorant Garamond",serif;color:#536b8c;margin:0 0 8px;border-bottom:1px solid #e4e8ee;padding-bottom:5px}
+.checklist-items{list-style:none;padding:0!important;margin:0}
+.checklist-items li{padding:0!important;margin:0;border-bottom:1px solid #f0eee9}
+.ingredient-check{display:flex;align-items:center;gap:12px;padding:10px 4px;cursor:pointer;color:var(--ink);font-size:13px;line-height:1.6}
+.ingredient-check input{appearance:none;-webkit-appearance:none;flex:0 0 21px;width:21px;height:21px;border:1.7px solid #8da4c4;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-content:center;margin:0}
+.ingredient-check input:checked{background:var(--navy);border-color:var(--navy)}
+.ingredient-check input:checked:after{content:"✓";color:#fff;font-size:13px;font-weight:600}
+.ingredient-check input:checked+span{text-decoration:line-through;color:#89919c}
+.checklist-footer{text-align:center;margin:26px auto 0}
+.checklist-count{font-size:12px;color:var(--muted);margin:0 0 14px}
+@media(max-width:650px){.recipe-checklist-page{margin:24px auto;padding:24px 18px;min-height:0}.recipe-page-nav{gap:8px}.recipe-page-nav a{padding:9px 12px}}
+
 </style>
 </head>
 <body>
@@ -392,6 +417,68 @@ document.getElementById('requestForm').addEventListener('submit',function(event)
   document.getElementById('requestList').prepend(card);
   this.reset();
 });
+
+/* Her tarif icin ikinci sayfa: malzeme tik listesi */
+document.querySelectorAll('.recipe').forEach(function(recipe){
+  const sourceColumn=recipe.querySelector('.recipe-columns > div:first-child');
+  if(!sourceColumn || recipe.querySelector('.recipe-checklist-page')) return;
+  const pageId=recipe.id+'-malzemeler';
+  const nav=document.createElement('nav');
+  nav.className='recipe-page-nav';
+  nav.innerHTML='<a href="#'+pageId+'">2. Sayfa: Malzeme Listesi ↓</a>';
+  const head=recipe.querySelector('.recipe-head');
+  if(head) head.insertAdjacentElement('afterend',nav);
+  const page=document.createElement('section');
+  page.className='recipe-checklist-page';
+  page.id=pageId;
+  page.innerHTML='<div class="kicker">Tarif Defteri · 2. Sayfa</div><h3>Malzeme Kontrol Listesi</h3><p class="checklist-intro">Yemek hazırlarken kullandığınız her malzemenin yanındaki yuvarlağa dokunarak işaretleyebilirsiniz.</p><div class="checklist-progress"><span></span></div><div class="checklist-groups"></div><div class="checklist-footer"><p class="checklist-count">0 malzeme işaretlendi</p><a class="checklist-back" href="#'+recipe.id+'">↑ 1. sayfaya dön</a></div>';
+  const groups=page.querySelector('.checklist-groups');
+  let itemIndex=0;
+  Array.from(sourceColumn.children).forEach(function(node){
+    if(node.tagName==='H3'){
+      const group=document.createElement('div');
+      group.className='checklist-group';
+      const title=document.createElement('h4');
+      title.textContent=node.textContent;
+      const list=document.createElement('ul');
+      list.className='checklist-items';
+      group.append(title,list);
+      groups.append(group);
+    } else if(node.tagName==='UL'){
+      let group=groups.lastElementChild;
+      if(!group){group=document.createElement('div');group.className='checklist-group';groups.append(group);}
+      const list=group.querySelector('ul')||document.createElement('ul');
+      list.className='checklist-items';
+      if(!list.parentElement)group.append(list);
+      Array.from(node.children).forEach(function(item){
+        const li=document.createElement('li');
+        const label=document.createElement('label');
+        label.className='ingredient-check';
+        const input=document.createElement('input');
+        input.type='checkbox';
+        const key='sofra-sahane-'+recipe.id+'-'+itemIndex;
+        try{input.checked=localStorage.getItem(key)==='1';}catch(e){}
+        const text=document.createElement('span');
+        text.textContent=item.textContent;
+        input.addEventListener('change',function(){
+          try{localStorage.setItem(key,input.checked?'1':'0');}catch(e){}
+          updateProgress();
+        });
+        label.append(input,text);li.append(label);list.append(li);itemIndex++;
+      });
+    }
+  });
+  function updateProgress(){
+    const checks=Array.from(page.querySelectorAll('input[type="checkbox"]'));
+    const done=checks.filter(function(input){return input.checked;}).length;
+    page.querySelector('.checklist-count').textContent=done+' / '+checks.length+' malzeme işaretlendi';
+    page.querySelector('.checklist-progress span').style.width=(checks.length?done/checks.length*100:0)+'%';
+  }
+  const back=recipe.querySelector('.back');
+  if(back) back.insertAdjacentElement('beforebegin',page);
+  updateProgress();
+});
+
 </script>
 
 </body></html>
