@@ -5,109 +5,78 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Sofra-i Şahane — geleneksel Türk yemekleri ve tarifleri.">
 <title>Sofra-i Şahane | Geleneksel Lezzetler</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--wine:#54232c;--wine2:#35171e;--gold:#c7a36a;--cream:#f7f0e5;--paper:#fffaf2;--ink:#382a25;--muted:#817166}
+:root{--navy:#172b4d;--navy2:#0e1d35;--cream:#f6f1e8;--white:#fff;--ink:#263247;--muted:#6f7886;--line:#d9d4ca}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
-.topline{height:5px;background:linear-gradient(90deg,var(--wine),var(--gold),var(--wine))}
-header{background:var(--wine2);color:var(--cream);text-align:center;padding:58px 20px 54px;position:relative;overflow:hidden}
-header:before,header:after{content:"✧";position:absolute;color:#c7a36a33;font-size:150px;top:8px}header:before{left:7%}header:after{right:7%}
-.kicker{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+.topline{height:5px;background:linear-gradient(90deg,#0e1d35,#8da4c4,#0e1d35)}
+header{background:var(--navy2);color:var(--white);text-align:center;padding:58px 20px 54px;position:relative;overflow:hidden}
+header:before,header:after{content:"✧";position:absolute;color:#dce7f322;font-size:150px;top:8px}header:before{left:7%}header:after{right:7%}
+.kicker{color:#c8d6e8;font-size:11px;letter-spacing:4px;text-transform:uppercase}
 h1{font:700 clamp(48px,8vw,76px)/1 "Cormorant Garamond",serif;margin:13px 0 8px}
-.tagline{font:italic 20px "Cormorant Garamond",serif;color:#eadcc8;margin:0}
+.tagline{font:italic 20px "Cormorant Garamond",serif;color:#e7edf5;margin:0}
 main{max-width:1120px;margin:auto;padding:65px 22px 85px}
-.intro{text-align:center;max-width:670px;margin:0 auto 48px}
-.intro .kicker{color:#987344}.intro h2{font:600 clamp(34px,5vw,46px) "Cormorant Garamond",serif;color:var(--wine);margin:10px 0}
+.intro{text-align:center;max-width:670px;margin:0 auto 48px}.intro .kicker{color:#627b9e}
+.intro h2{font:600 clamp(34px,5vw,46px) "Cormorant Garamond",serif;color:var(--navy);margin:10px 0}
 .intro p{font-size:14px;line-height:1.9;color:var(--muted);margin:0}
-.rule{width:70px;height:1px;background:var(--gold);margin:22px auto}
+.rule{width:70px;height:1px;background:#8da4c4;margin:22px auto}
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,280px));justify-content:center;gap:28px}
 .book-link{text-decoration:none;color:inherit;display:block}
-.book{background:var(--paper);padding:12px;border:1px solid #dfcfb7;box-shadow:0 12px 28px #35171e12;transition:transform .2s,box-shadow .2s}
-.book-link:hover .book{transform:translateY(-6px);box-shadow:0 18px 34px #35171e20}
-.book-cover{min-height:285px;background:linear-gradient(145deg,#6b3034,#35171e);border:1px solid #c7a36a;padding:12px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;color:#fff8ed}
-.book-cover:before{content:"";position:absolute;inset:8px;border:1px solid #c7a36a99}
-.cover-inner{position:relative;z-index:1}
-.food-symbol{font-size:76px;display:block;margin:0 0 12px;filter:drop-shadow(0 5px 5px #1b0c0c55)}
-.cover-label{font-size:9px;letter-spacing:3px;color:#e3c58e;text-transform:uppercase}
-.cover-title{font:600 34px/1.05 "Cormorant Garamond",serif;margin:10px 0}
-.cover-sub{font:italic 15px "Cormorant Garamond",serif;color:#eadcc8}
-.book-caption{text-align:center;padding:17px 8px 12px}
-.book-caption strong{display:block;color:var(--wine);font:600 25px "Cormorant Garamond",serif}
+.book{background:var(--white);padding:12px;border:1px solid var(--line);box-shadow:0 12px 28px #172b4d12;transition:transform .2s,box-shadow .2s}
+.book-link:hover .book{transform:translateY(-6px);box-shadow:0 18px 34px #172b4d20}
+.book-cover{height:300px;background:var(--navy);border:1px solid #a9bbd2;padding:9px;position:relative;overflow:hidden}
+.book-cover:before{content:"";position:absolute;inset:8px;border:1px solid #e7edf588;z-index:1;pointer-events:none}
+.book-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-shade{position:absolute;inset:9px;background:linear-gradient(180deg,transparent 38%,#0e1d35d9 100%);display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:24px 14px;z-index:2}
+.cover-label{font-size:9px;letter-spacing:3px;color:#e4edf8;text-transform:uppercase}
+.cover-title{font:600 35px/1 "Cormorant Garamond",serif;color:#fff;margin:9px 0 0}
+.book-caption{text-align:center;padding:17px 8px 12px}.book-caption strong{display:block;color:var(--navy);font:600 25px "Cormorant Garamond",serif}
 .book-caption span{font-size:11px;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase}
-.recipe{max-width:900px;margin:75px auto 0;background:var(--paper);border:1px solid #dfcfb7;padding:clamp(22px,4vw,38px);box-shadow:0 12px 30px #35171e0c;scroll-margin-top:25px}
-.recipe-head{text-align:center;border-bottom:1px solid #e6d8c4;padding-bottom:20px;margin-bottom:22px}
-.recipe-head .kicker{color:#987344}.recipe h2{font:600 42px "Cormorant Garamond",serif;color:var(--wine);margin:8px 0}
+.photo-source{text-align:center;font-size:10px;color:var(--muted);margin:8px 0 0}.photo-source a{color:#536b8c}
+.recipe{max-width:900px;margin:75px auto 0;background:var(--white);border:1px solid var(--line);padding:clamp(22px,4vw,38px);box-shadow:0 12px 30px #172b4d0c;scroll-margin-top:25px}
+.recipe-head{text-align:center;border-bottom:1px solid #e4e8ee;padding-bottom:20px;margin-bottom:22px}
+.recipe-head .kicker{color:#627b9e}.recipe h2{font:600 42px "Cormorant Garamond",serif;color:var(--navy);margin:8px 0}
 .recipe-intro{font-size:13px;line-height:1.8;color:var(--muted);max-width:680px;margin:auto}
 .recipe-columns{display:grid;grid-template-columns:1fr 1fr;gap:32px}
-.recipe h3{font:600 25px "Cormorant Garamond",serif;color:#8a6336;margin:8px 0}
-.recipe ul,.recipe ol{padding-left:20px;color:var(--muted);font-size:13px;line-height:1.95}
-.recipe li{padding-left:3px}
-.back{text-align:center;margin-top:28px}.back a{color:var(--wine);font-size:12px;text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
-footer{text-align:center;background:var(--wine2);color:#eadcc8;padding:25px 15px;font-size:11px;letter-spacing:1px}footer span{color:var(--gold)}
-@media(max-width:650px){main{padding-top:48px}.recipe-columns{grid-template-columns:1fr;gap:8px}.book-cover{min-height:250px}}
+.recipe h3{font:600 25px "Cormorant Garamond",serif;color:#536b8c;margin:8px 0}
+.recipe ul,.recipe ol{padding-left:20px;color:var(--muted);font-size:13px;line-height:1.95}.recipe li{padding-left:3px}
+.back{text-align:center;margin-top:28px}.back a{color:var(--navy);font-size:12px;text-decoration:none;border-bottom:1px solid #8da4c4;padding-bottom:4px}
+footer{text-align:center;background:var(--navy2);color:#e7edf5;padding:25px 15px;font-size:11px;letter-spacing:1px}footer span{color:#b8c9df}
+@media(max-width:650px){main{padding-top:48px}.recipe-columns{grid-template-columns:1fr;gap:8px}.book-cover{height:270px}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
-<header>
-<div class="kicker">Gelenekten geleceğe</div>
-<h1>Sofra-i Şahane</h1>
-<p class="tagline">Geçmişten gelen lezzetler, gönülden kurulan sofralar...</p>
-</header>
+<header><div class="kicker">Gelenekten geleceğe</div><h1>Sofra-i Şahane</h1><p class="tagline">Geçmişten gelen lezzetler, gönülden kurulan sofralar...</p></header>
 <main id="anasayfa">
-<section class="intro">
-<div class="kicker">Anadolu'nun bereketli mutfağından</div>
-<h2>Tarif Defterlerimiz</h2>
-<div class="rule"></div>
-<p>Her tarif, geçmişten bugüne taşınan bir lezzet ve güzel bir hatıra... Merak ettiğin yemeğin tarif defterine tıklayarak malzemelerini ve hazırlanışını keşfedebilirsin.</p>
-</section>
+<section class="intro"><div class="kicker">Anadolu'nun bereketli mutfağından</div><h2>Tarif Defterlerimiz</h2><div class="rule"></div>
+<p>Her tarif, geçmişten bugüne taşınan bir lezzet ve güzel bir hatıra... Merak ettiğin yemeğin tarif defterine tıklayarak malzemelerini ve hazırlanışını keşfedebilirsin.</p></section>
 <section class="books" aria-label="Yemek tarifleri">
 <a class="book-link" href="#tarif-icli-kofte" aria-label="İçli köfte tarifini aç">
-<div class="book">
-<div class="book-cover"><div class="cover-inner">
-<span class="food-symbol" aria-hidden="true">🍽️</span>
-<div class="cover-label">Sofra-i Şahane • Tarif Defteri</div>
-<div class="cover-title">Geleneksel<br>İçli Köfte</div>
-<div class="cover-sub">Anadolu'dan bir lezzet</div>
-</div></div>
-<div class="book-caption"><strong>İçli Köfte</strong><span>Tarifi keşfet · Tıkla</span></div>
-</div>
-</a>
+<div class="book"><div class="book-cover">
+<img src="https://hillingwer.de/images/rezepte/icli-kofte.png" alt="Tabakta kızarmış geleneksel içli köfte">
+<div class="cover-shade"><div><div class="cover-label">Sofra-i Şahane · Tarif Defteri</div><div class="cover-title">İçli Köfte</div></div></div>
+</div><div class="book-caption"><strong>İçli Köfte</strong><span>Tarifi keşfet · Tıkla</span></div>
+</div></a>
 </section>
+<p class="photo-source">Kapak fotoğrafı: <a href="https://hillingwer.de/rezepte/icli-kofte/" target="_blank" rel="noopener noreferrer">Hillingwer – İçli Köfte</a></p>
 <article class="recipe" id="tarif-icli-kofte">
-<div class="recipe-head">
-<div class="kicker">Tarif Defteri No. 01</div>
-<h2>Geleneksel İçli Köfte</h2>
-<p class="recipe-intro">Dışı ince bulgurla hazırlanan, içi cevizli ve kıymalı harçla doldurulan bu sevilen lezzet, özellikle Güneydoğu Anadolu mutfağında önemli bir yere sahiptir.</p>
-</div>
-<div class="recipe-columns">
-<div>
-<h3>Dış Hamuru İçin</h3>
-<ul>
-<li>2 su bardağı ince köftelik bulgur</li><li>1 su bardağı irmik</li><li>1 yumurta</li><li>2 yemek kaşığı un</li><li>1 yemek kaşığı biber salçası</li><li>Tuz, kimyon ve ılık su</li>
-</ul>
-<h3>İç Harcı İçin</h3>
-<ul>
-<li>250 g kıyma</li><li>2 adet kuru soğan</li><li>Yarım su bardağı iri çekilmiş ceviz</li><li>2 yemek kaşığı sıvı yağ</li><li>Tuz, karabiber ve pul biber</li>
-</ul>
-</div>
-<div>
-<h3>Hazırlanışı</h3>
-<ol>
+<div class="recipe-head"><div class="kicker">Tarif Defteri No. 01</div><h2>Geleneksel İçli Köfte</h2>
+<p class="recipe-intro">Dışı ince bulgurla hazırlanan, içi cevizli ve kıymalı harçla doldurulan bu sevilen lezzet, özellikle Güneydoğu Anadolu mutfağında önemli bir yere sahiptir.</p></div>
+<div class="recipe-columns"><div>
+<h3>Dış Hamuru İçin</h3><ul><li>2 su bardağı ince köftelik bulgur</li><li>1 su bardağı irmik</li><li>1 yumurta</li><li>2 yemek kaşığı un</li><li>1 yemek kaşığı biber salçası</li><li>Tuz, kimyon ve ılık su</li></ul>
+<h3>İç Harcı İçin</h3><ul><li>250 g kıyma</li><li>2 adet kuru soğan</li><li>Yarım su bardağı iri çekilmiş ceviz</li><li>2 yemek kaşığı sıvı yağ</li><li>Tuz, karabiber ve pul biber</li></ul>
+</div><div><h3>Hazırlanışı</h3><ol>
 <li>İnce bulgur ve irmiği geniş bir kaba alıp ılık suyla ıslatın. Üzerini kapatıp yumuşaması için bekletin.</li>
 <li>İç harcı için soğanları doğrayıp yağda kavurun. Kıymayı ekleyip suyunu çekene kadar pişirin.</li>
 <li>Ceviz ve baharatları ekleyin. Harcı soğumaya bırakın.</li>
 <li>Yumuşayan bulgura yumurta, un, salça ve baharatları ekleyip yoğurun.</li>
 <li>Hamurdan parçalar alıp baş parmağınızla içini açın. İç harçtan koyup uçlarını kapatarak şekil verin.</li>
 <li>Köfteleri kızgın yağda altın rengi olana kadar kızartın. Dilerseniz kaynar suda haşlayarak da servis edebilirsiniz.</li>
-</ol>
-</div>
-</div>
+</ol></div></div>
 <div class="back"><a href="#anasayfa">↑ Tarif defterlerine dön</a></div>
 </article>
 </main>
 <footer>Sofra-i Şahane <span>✧</span> Geleneksel Türk Mutfağı</footer>
-</body>
-</html>
+</body></html>
