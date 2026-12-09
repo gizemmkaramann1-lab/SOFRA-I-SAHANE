@@ -51,6 +51,21 @@ body:has(.recipe:target) .recipe:target .recipe-head{padding-top:8px}
 .recipe h3{font:600 25px "Cormorant Garamond",serif;color:#536b8c;margin:8px 0}
 .recipe ul,.recipe ol{padding-left:20px;color:var(--muted);font-size:13px;line-height:1.95}.recipe li{padding-left:3px}
 .back{text-align:center;margin-top:28px}.back a{color:var(--navy);font-size:12px;text-decoration:none;border-bottom:1px solid #8da4c4;padding-bottom:4px}
+
+.request-section{max-width:820px;margin:75px auto 10px;padding:clamp(24px,5vw,42px);background:#fff;border:1px solid #d9d4ca;box-shadow:0 12px 30px #172b4d0c;text-align:center}
+.request-section .kicker{color:#627b9e}
+.request-section h2{font:600 clamp(32px,5vw,42px) "Cormorant Garamond",serif;color:var(--navy);margin:9px 0}
+.request-section>p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 auto 24px;max-width:560px}
+.request-form{display:grid;gap:12px;max-width:600px;margin:auto;text-align:left}
+.request-form input,.request-form textarea{width:100%;padding:13px 15px;border:1px solid #cbd4e1;border-radius:3px;background:#fcfbf8;color:var(--ink);font:14px "DM Sans",sans-serif}
+.request-form textarea{min-height:110px;resize:vertical}
+.request-form button{justify-self:center;border:0;background:var(--navy);color:#fff;padding:13px 28px;font:500 13px "DM Sans",sans-serif;letter-spacing:.5px;cursor:pointer}
+.request-form button:hover{background:var(--navy2)}
+.request-list{max-width:600px;margin:26px auto 0;text-align:left}
+.request-note{padding:13px 15px;margin-top:10px;background:var(--cream);border-left:3px solid #8da4c4;font-size:13px;line-height:1.7}
+.request-note strong{display:block;color:var(--navy);margin-bottom:3px}
+@media(max-width:650px){.request-section{margin-top:48px;padding:24px 18px}}
+
 footer{text-align:center;background:var(--navy2);color:#e7edf5;padding:25px 15px;font-size:11px;letter-spacing:1px}footer span{color:#b8c9df}
 @media(max-width:650px){main{padding-top:48px}.recipe-columns{grid-template-columns:1fr;gap:8px}.book-cover{height:270px}}
 </style>
@@ -344,6 +359,39 @@ footer{text-align:center;background:var(--navy2);color:#e7edf5;padding:25px 15px
 <h3>Püf Noktası</h3><p class="recipe-intro">Haşlanan yufkaları kaynar sudan çıkarır çıkarmaz soğuk suya alın. Fazla suyunu nazikçe süzün; yufkaları çok uzun haşlamayın ki dağılmasınlar.</p>
 <div class="back"><a href="#anasayfa">↑ Tarif defterlerine dön</a></div>
 </article>
+
+<section class="request-section" id="tarif-istekleri">
+  <div class="kicker">Soframıza katkıda bulunun</div>
+  <h2>İstediğiniz Yemek Tarifleri</h2>
+  <div class="rule"></div>
+  <p>Tarif defterimizde görmek istediğiniz bir yemek mi var? Önerinizi bizimle paylaşın.</p>
+  <form class="request-form" id="requestForm">
+    <input id="requestName" type="text" placeholder="Adınız (isteğe bağlı)" aria-label="Adınız">
+    <textarea id="requestText" placeholder="Hangi yemeğin tarifini görmek istersiniz?" aria-label="İstediğiniz yemek tarifi" required></textarea>
+    <button type="submit">Tarif Önerimi Yaz</button>
+  </form>
+  <div class="request-list" id="requestList" aria-live="polite"></div>
+</section>
+
 </main>
 <footer>Sofra-i Şahane <span>✧</span> Geleneksel Türk Mutfağı</footer>
+
+<script>
+document.getElementById('requestForm').addEventListener('submit',function(event){
+  event.preventDefault();
+  const name=document.getElementById('requestName').value.trim()||'Bir ziyaretçimiz';
+  const suggestion=document.getElementById('requestText').value.trim();
+  if(!suggestion)return;
+  const card=document.createElement('div');
+  card.className='request-note';
+  const author=document.createElement('strong');
+  author.textContent=name;
+  const message=document.createElement('span');
+  message.textContent=suggestion;
+  card.append(author,message);
+  document.getElementById('requestList').prepend(card);
+  this.reset();
+});
+</script>
+
 </body></html>
