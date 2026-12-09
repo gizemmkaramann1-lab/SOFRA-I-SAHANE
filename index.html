@@ -149,8 +149,6 @@ body:has(.recipe:target) .recipe:target{
 .recipe-search-wrap h2{font:600 clamp(30px,4vw,39px) "Cormorant Garamond",serif;color:var(--navy);margin:7px 0 18px}
 .recipe-search-wrap input{display:block;width:min(100%,520px);margin:0 auto 13px;padding:14px 17px;border:1px solid #cbd4e1;background:#fcfbf8;color:var(--ink);font:14px "DM Sans",sans-serif;outline:none}
 .recipe-search-wrap input:focus{border-color:var(--navy);box-shadow:0 0 0 3px #172b4d12}
-#favoritesFilter{padding:10px 17px;background:#fff;border:1px solid #9aacc4;color:var(--navy);font:500 12px "DM Sans",sans-serif;cursor:pointer}
-#favoritesFilter[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 #recipeSearchStatus{font-size:12px;color:var(--muted);margin:13px 0 0}
 .book-link{position:relative}
 .book-favorite{position:absolute;z-index:5;top:20px;right:20px;width:38px;height:38px;border:1px solid #d8dfeb;border-radius:50%;background:#fff;color:var(--navy);font-size:21px;line-height:1;cursor:pointer;box-shadow:0 3px 12px #172b4d20}
@@ -170,7 +168,6 @@ body:has(.recipe:target) main>.recipe-tools,body:has(.recipe-checklist-page:targ
     <span class="kicker">Sofranızda ne olsun?</span>
     <h2>Tarifini kolayca bul</h2>
     <input id="recipeSearch" type="search" placeholder="Yemek adı yazın... ör. mantı" aria-label="Tariflerde ara">
-    <button id="favoritesFilter" type="button" aria-pressed="false">♡  Favori Tariflerim</button>
     <p id="recipeSearchStatus" aria-live="polite">12 lezzetli tarif seni bekliyor.</p>
   </div>
 </section>
@@ -583,9 +580,8 @@ document.querySelectorAll('.recipe').forEach(function(recipe){
 (function(){
   const cards=Array.from(document.querySelectorAll('.books .book-link'));
   const search=document.getElementById('recipeSearch');
-  const filter=document.getElementById('favoritesFilter');
   const status=document.getElementById('recipeSearchStatus');
-  if(!cards.length||!search||!filter||!status)return;
+  if(!cards.length||!search||!status)return;
   const saved=new Set();
   cards.forEach(function(card){
     const title=card.querySelector('.book-caption strong')?.textContent.trim()||'';
@@ -607,7 +603,6 @@ document.querySelectorAll('.recipe').forEach(function(recipe){
       button.setAttribute('aria-label',next?title+' favorilerden çıkar':title+' favorilere ekle');
       if(next)saved.add(key);else saved.delete(key);
       try{localStorage.setItem('sofra-favorite-'+key,next?'1':'0');}catch(e){}
-      render();
     });
     card.append(button);
     card.dataset.recipeTitle=title.toLocaleLowerCase('tr-TR');
