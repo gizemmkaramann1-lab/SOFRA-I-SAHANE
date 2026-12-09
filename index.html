@@ -167,6 +167,15 @@ body:has(.recipe:target) main>.recipe-tools,body:has(.recipe-checklist-page:targ
 <main id="anasayfa">
 <section class="intro"><div class="kicker">Anadolu'nun bereketli mutfağından</div><h2>Tarif Defterlerimiz</h2><div class="rule"></div>
 <p>Her tarif, geçmişten bugüne taşınan bir lezzet ve güzel bir hatıra... Merak ettiğin yemeğin tarif defterine tıklayarak malzemelerini ve hazırlanışını keşfedebilirsin.</p></section>
+<section class="recipe-tools" aria-label="Tarif arama ve favoriler">
+  <div class="recipe-search-wrap">
+    <span class="kicker">Sofranızda ne olsun?</span>
+    <h2>Tarifini kolayca bul</h2>
+    <input id="recipeSearch" type="search" placeholder="Yemek adı yazın... ör. mantı" aria-label="Tariflerde ara">
+    <button id="favoritesFilter" type="button" aria-pressed="false">♡  Favori Tariflerim</button>
+    <p id="recipeSearchStatus" aria-live="polite">12 lezzetli tarif seni bekliyor.</p>
+  </div>
+</section>
 <section class="books" aria-label="Yemek tarifleri">
 <a class="book-link" href="#tarif-icli-kofte" aria-label="İçli köfte tarifini aç">
 <div class="book"><div class="book-cover">
@@ -242,15 +251,7 @@ body:has(.recipe:target) main>.recipe-tools,body:has(.recipe-checklist-page:targ
 </div><div class="book-caption"><strong>Su Böreği</strong><span>Tarifi keşfet · Tıkla</span></div>
 </div></a>
 </section>
-<section class="recipe-tools" aria-label="Tarif arama ve favoriler">
-  <div class="recipe-search-wrap">
-    <span class="kicker">Sofranızda ne olsun?</span>
-    <h2>Tarifini kolayca bul</h2>
-    <input id="recipeSearch" type="search" placeholder="Yemek adı yazın... ör. mantı" aria-label="Tariflerde ara">
-    <button id="favoritesFilter" type="button" aria-pressed="false">♡  Favori Tariflerim</button>
-    <p id="recipeSearchStatus" aria-live="polite">12 lezzetli tarif seni bekliyor.</p>
-  </div>
-</section>
+
 <p class="photo-source">İçli köfte görseli: <a href="https://hillingwer.de/rezepte/icli-kofte/" target="_blank" rel="noopener noreferrer">Hillingwer</a> · Yaprak sarma görseli: <a href="https://gunceloku.com/galeri/yaprak-sarmasinin-yanina-ne-gider-2-29237" target="_blank" rel="noopener noreferrer">Güncel Oku</a> · Çiğ köfte görseli: <a href="https://yemek.com/tarif/evde-pratik-cig-kofte/" target="_blank" rel="noopener noreferrer">Yemek.com</a> · Lahmacun görseli: <a href="https://www.celebritycruises.com/blog/turkish-food" target="_blank" rel="noopener noreferrer">Celebrity Cruises</a> · Pilav üstü nohutlu tavuk görseli: <a href="https://yemek.com/tarif/tavuklu-nohutlu-pilav/" target="_blank" rel="noopener noreferrer">Yemek.com</a> · Etli güveç görseli: <a href="https://yemek.com/tarif/etli-guvec/" target="_blank" rel="noopener noreferrer">Yemek.com</a> · Adana kebap görseli: <a href="https://yemek.com/tarif/adana-kebap/" target="_blank" rel="noopener noreferrer">Yemek.com</a> · Su böreği görseli: <a href="https://yemek.com/tarif/su-boregi/" target="_blank" rel="noopener noreferrer">Yemek.com</a></p>
 <article class="recipe" id="tarif-icli-kofte">
 <div class="recipe-head"><div class="kicker">Tarif Defteri No. 01</div><h2>Geleneksel İçli Köfte</h2>
