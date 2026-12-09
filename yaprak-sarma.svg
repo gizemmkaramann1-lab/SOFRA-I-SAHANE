@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#f4ead8"/><stop offset="1" stop-color="#d7c6a8"/></linearGradient><radialGradient id="plate"><stop stop-color="#fffdf7"/><stop offset=".82" stop-color="#f7f2e8"/><stop offset="1" stop-color="#b8c5d2"/></radialGradient><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#6f8c48"/><stop offset=".5" stop-color="#344f2b"/><stop offset="1" stop-color="#203a25"/></linearGradient></defs>
+<rect width="900" height="1100" fill="url(#bg)"/><path d="M0 820 Q250 750 450 840 T900 800 V1100 H0Z" fill="#172b4d"/><circle cx="450" cy="535" r="420" fill="#9c927e" opacity=".2"/><circle cx="450" cy="515" r="405" fill="url(#plate)" stroke="#344f70" stroke-width="12"/><circle cx="450" cy="515" r="375" fill="none" stroke="#9baec2" stroke-width="5" stroke-dasharray="4 18"/>
+<g fill="url(#leaf)" stroke="#1d3924" stroke-width="5">
+<g transform="translate(180 300) rotate(18)"><rect width="520" height="78" rx="38"/><path d="M18 38 Q250 10 500 40" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+<g transform="translate(145 395) rotate(-9)"><rect width="600" height="76" rx="36"/><path d="M20 36 Q300 8 580 39" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+<g transform="translate(210 490) rotate(11)"><rect width="500" height="78" rx="38"/><path d="M18 38 Q250 10 480 40" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+<g transform="translate(145 585) rotate(-12)"><rect width="600" height="78" rx="38"/><path d="M20 38 Q300 8 580 40" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+<g transform="translate(230 680) rotate(8)"><rect width="460" height="75" rx="36"/><path d="M18 37 Q230 8 440 39" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+<g transform="translate(280 235) rotate(-8)"><rect width="350" height="70" rx="34"/><path d="M16 34 Q175 7 334 36" fill="none" stroke="#9aae69" stroke-width="4"/></g>
+</g>
+<g fill="#6f8c48" stroke="#3b5b35" stroke-width="3"><path d="M160 190q-40-60-80-25 15 55 80 25M185 185q-5-75 55-70 8 60-55 70M740 250q35-60 85-25-15 55-85 25M720 245q5-75-55-70-8 60 55 70"/></g>
+<g fill="#f5d66e"><path d="M680 780q70-75 130 0-60 100-130 0Z"/><path d="M120 740q65-75 125 0-60 100-125 0Z"/></g>
+<g fill="#fff" opacity=".35"><ellipse cx="330" cy="340" rx="100" ry="14"/><ellipse cx="500" cy="520" rx="140" ry="12"/></g>
+</svg>
